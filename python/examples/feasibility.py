@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Example: trade_study — HENSYNTH SDK 0.1.2."""
+"""Example: feasibility — HENSYNTH SDK 0.2.1."""
 """
 Problem
-    Demonstrate `trade_study` for early screening workflows.
+    Demonstrate `feasibility` for early screening workflows.
 
 Inputs / units
     Geometry and flight parameters use SI unless noted (m, m/s, Pa, kg).
@@ -10,7 +10,7 @@ Inputs / units
 Run steps
     1. Load API key from environment (offline tests mock the HTTP layer).
     2. Build the request body in `main()`.
-    3. Invoke the verified SDK entry point for `trade_study`.
+    3. Invoke the verified SDK entry point for `feasibility`.
     4. Write JSON/CSV under `results/` and inspect Trust / HOLD.
 
 Interpret results
@@ -36,9 +36,9 @@ def main() -> dict:
     api_key = os.environ.get("HENSYNTH_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
     proj = client.create_project({'name': 'synth-screen', 'tags': ['examples']})
-    pid = proj.get('id', 'demo-project')
-    out = client.trade_study(pid, body={'mission': 'loiter'}, await_job=False)
-    (RESULTS / "trade_study.json").write_text(json.dumps(out, indent=2, default=str))
+    pid = proj.get('id') or proj.get('projectId') or 'demo-project'
+    out = client.feasibility(pid, body={})
+    (RESULTS / "feasibility.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 
 

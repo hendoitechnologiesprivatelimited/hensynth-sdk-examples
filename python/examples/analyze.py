@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: analyze — HENSYNTH SDK 0.1.2."""
+"""Example: analyze — HENSYNTH SDK 0.2.1."""
 """
 Problem
     Demonstrate `analyze` for early screening workflows.
@@ -36,8 +36,8 @@ def main() -> dict:
     api_key = os.environ.get("HENSYNTH_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
     proj = client.create_project({'name': 'synth-screen', 'tags': ['examples']})
-    pid = proj.get('id', 'demo-project')
-    out = client.analyze(pid, body={'mission': 'loiter'}, await_job=False)
+    pid = proj.get('id') or proj.get('projectId') or 'demo-project'
+    out = client.analyze(pid, body={})
     (RESULTS / "analyze.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 

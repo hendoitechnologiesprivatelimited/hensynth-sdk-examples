@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Example: aircraft_library — HENSYNTH SDK 0.1.2."""
+"""Example: class_defaults — HENSYNTH SDK 0.2.1."""
 """
 Problem
-    Demonstrate `aircraft_library` for early screening workflows.
+    Demonstrate `class_defaults` for early screening workflows.
 
 Inputs / units
     Geometry and flight parameters use SI unless noted (m, m/s, Pa, kg).
@@ -10,7 +10,7 @@ Inputs / units
 Run steps
     1. Load API key from environment (offline tests mock the HTTP layer).
     2. Build the request body in `main()`.
-    3. Invoke the verified SDK entry point for `aircraft_library`.
+    3. Invoke the verified SDK entry point for `class_defaults`.
     4. Write JSON/CSV under `results/` and inspect Trust / HOLD.
 
 Interpret results
@@ -35,8 +35,8 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENSYNTH_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    out = client.aircraft_library()
-    (RESULTS / "aircraft_library.json").write_text(json.dumps(out, indent=2, default=str))
+    out = client.class_defaults()
+    (RESULTS / "class_defaults.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 
 

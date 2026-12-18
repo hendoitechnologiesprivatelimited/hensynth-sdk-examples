@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `optimize` (HENSYNTH 0.1.8).
+ * Problem: TypeScript example for `feasibility` (HENSYNTH 0.2.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENSYNTH_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).optimize()) as Record<string, unknown>;
+    out = (await (client as any).feasibility()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "optimize", message: err.message };
+    out = { mock: true, method: "feasibility", message: err.message };
   }
-  writeFileSync(join(RESULTS, "optimize_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "feasibility_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();

@@ -1,6 +1,6 @@
 # Authentication
 
-HENSYNTH uses **API key** authentication only (`hsyn_…`).
+HENSYNTH uses **API key** authentication only (`hsk_…`).
 
 Headers sent by the official SDK:
 

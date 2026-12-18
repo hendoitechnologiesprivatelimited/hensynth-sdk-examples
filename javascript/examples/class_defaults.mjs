@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `optimize` for HENSYNTH screening (not certification).
+ * Problem: Demonstrate `classDefaults` for HENSYNTH screening (not certification).
  * Inputs: SI units unless noted. Set HENSYNTH_API_KEY in environment.
- * Steps: instantiate Client → call `optimize` → write results/../results/optimize.json
+ * Steps: instantiate Client → call `classDefaults` → write results/../results/class_defaults.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENSYNTH_API_KEY || "offline-moc
 async function main() {
   let out;
   try {
-    out = await client.optimize();
+    out = await client.classDefaults();
   } catch (e) {
-    out = { mock: true, method: "optimize", message: String(e.message || e) };
+    out = { mock: true, method: "classDefaults", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "optimize.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "class_defaults.json"), JSON.stringify(out, null, 2));
 }
 
 main();

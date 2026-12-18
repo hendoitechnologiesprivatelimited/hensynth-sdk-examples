@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: create_project — HENSYNTH SDK 0.1.2."""
+"""Example: create_project — HENSYNTH SDK 0.2.1."""
 """
 Problem
     Demonstrate `create_project` for early screening workflows.

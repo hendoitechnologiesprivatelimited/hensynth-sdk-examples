@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `tradeStudy` (HENSYNTH 0.1.8).
+ * Problem: TypeScript example for `classDefaults` (HENSYNTH 0.2.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENSYNTH_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).tradeStudy()) as Record<string, unknown>;
+    out = (await (client as any).classDefaults()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "tradeStudy", message: err.message };
+    out = { mock: true, method: "classDefaults", message: err.message };
   }
-  writeFileSync(join(RESULTS, "trade_study_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "class_defaults_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();

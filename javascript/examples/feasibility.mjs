@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `missionRun` for HENSYNTH screening (not certification).
+ * Problem: Demonstrate `feasibility` for HENSYNTH screening (not certification).
  * Inputs: SI units unless noted. Set HENSYNTH_API_KEY in environment.
- * Steps: instantiate Client → call `missionRun` → write results/../results/mission_run.json
+ * Steps: instantiate Client → call `feasibility` → write results/../results/feasibility.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENSYNTH_API_KEY || "offline-moc
 async function main() {
   let out;
   try {
-    out = await client.missionRun();
+    out = await client.feasibility();
   } catch (e) {
-    out = { mock: true, method: "missionRun", message: String(e.message || e) };
+    out = { mock: true, method: "feasibility", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "mission_run.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "feasibility.json"), JSON.stringify(out, null, 2));
 }
 
 main();

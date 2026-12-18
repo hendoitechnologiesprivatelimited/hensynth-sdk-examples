@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `aircraftLibrary` for HENSYNTH screening (not certification).
+ * Problem: Demonstrate `classDefaults` for HENSYNTH screening (not certification).
  * Inputs: SI units unless noted. Set HENSYNTH_API_KEY in environment.
- * Steps: instantiate Client → call `aircraftLibrary` → write results/../results/aircraft_library.json
+ * Steps: instantiate Client → call `classDefaults` → write results/../results/classDefaults.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENSYNTH_API_KEY || "offline-moc
 async function main() {
   let out;
   try {
-    out = await client.aircraftLibrary();
+    out = await client.classDefaults();
   } catch (e) {
-    out = { mock: true, method: "aircraftLibrary", message: String(e.message || e) };
+    out = { mock: true, method: "classDefaults", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "aircraft_library.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "classDefaults.json"), JSON.stringify(out, null, 2));
 }
 
 main();
